@@ -1,0 +1,55 @@
+opam-version: "2.0"
+synopsis: "Pins MacoCaml switches to the macocaml builds of overridden packages"
+description: """
+A marker package installed with the MacoCaml prototype compiler.  It
+carries no code: its conflicts prevent the opam solver from ever
+selecting a stock build of a package that this repository overrides
+with a macocaml port, so `opam install dune` (or any dependency on an
+overridden package) resolves to the +macocaml build on MacoCaml
+switches, and `opam upgrade` cannot drift onto stock versions.
+
+Update the conflicts list whenever a new overridden package lands in
+this repository.
+
+This version accompanies the 2026-09-22 prototype compiler.  The
+overridden packages' +macocaml builds listed below were released
+against the 2026-08-06 prototype and still constrain themselves to
+it; they will be re-released for this compiler in a following wave.
+"""
+maintainer: [
+  "Jeremy Yallop <yallop@gmail.com>"
+]
+homepage: "https://github.com/modular-macros/modular-macros-opam"
+bug-reports: "https://github.com/modular-macros/modular-macros-opam/issues"
+authors: [
+  "Jeremy Yallop <yallop@gmail.com>"
+]
+license: "MIT"
+depends: [
+  "ocaml-variants" {= "5.5.0+macocaml-prototype-2026-09-22" & post}
+]
+conflicts: [
+  "dune" {!= "3.24.1+macocaml"}
+  "cmdliner" {!= "2.1.1+macocaml"}
+  "cppo" {!= "1.8.0+macocaml"}
+  "ppxlib" {!= "0.38.0+macocaml"}
+  "letrec" {!= "0.3.1+macocaml"}
+  "charmatch" {!= "0.3.0+macocaml"}
+  "uutf" {!= "1.0.4+macocaml"}
+  "logs" {!= "0.10.0+macocaml"}
+  "re" {!= "1.14.0+macocaml"}
+  "ctypes" {!= "0.24.0+macocaml"}
+  "ctypes-foreign" {!= "0.24.0+macocaml"}
+  "syb" {!= "dev+macocaml"}
+  "frex" {!= "0.2.0+macocaml"}
+  "core_kernel" {!= "v0.17.0+macocaml"}
+  "core_unix" {!= "v0.17.1+macocaml"}
+  "bitstring" {!= "5.0.2+macocaml"}
+  "ppx_bitstring" {!= "5.0.2+macocaml"}
+  "fast_gen" {!= "0.1.0+macocaml"}
+  "reex" {!= "0.2.1+macocaml"}
+  "reex_match" {!= "0.2.1+macocaml"}
+  "flap" {!= "0.1.0+macocaml"}
+  "ppx_sexp_conv" {!= "v0.17.1+macocaml"}
+]
+flags: avoid-version

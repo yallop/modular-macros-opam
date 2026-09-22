@@ -55,6 +55,10 @@ jobs:
           case "${{ matrix.package }}" in
             ocaml-variants.*|ocaml-base-compiler.*)
               echo "compiler=${{ matrix.package }}" >> "$GITHUB_OUTPUT" ;;
+            macocaml-overrides.2026-09-22)
+              # the marker for the 2026-09-22 prototype builds on that prototype
+              echo "compiler=ocaml-variants.5.5.0+macocaml-prototype-2026-09-22" \
+                >> "$GITHUB_OUTPUT" ;;
             *)
               # non-compiler packages build on the current prototype
               echo "compiler=ocaml-variants.5.5.0+macocaml-prototype-2026-08-06" \
