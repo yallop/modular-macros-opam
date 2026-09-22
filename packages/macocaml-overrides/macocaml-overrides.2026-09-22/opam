@@ -11,10 +11,12 @@ switches, and `opam upgrade` cannot drift onto stock versions.
 Update the conflicts list whenever a new overridden package lands in
 this repository.
 
-This version accompanies the 2026-09-22 prototype compiler.  The
-overridden packages' +macocaml builds listed below were released
-against the 2026-08-06 prototype and still constrain themselves to
-it; they will be re-released for this compiler in a following wave.
+This version accompanies the 2026-09-22 prototype compiler and pins
+the +macocaml-2026-09-22 builds (core_kernel and core_unix keep their
++macocaml builds, which are unchanged and accept either prototype).
+cmdliner, cppo, logs and uutf are no longer overridden: the compiler
+re-allows the ( $ ) operator and the macro identifier, so their stock
+releases build unmodified.
 """
 maintainer: [
   "Jeremy Yallop <yallop@gmail.com>"
@@ -29,27 +31,23 @@ depends: [
   "ocaml-variants" {= "5.5.0+macocaml-prototype-2026-09-22" & post}
 ]
 conflicts: [
-  "dune" {!= "3.24.1+macocaml"}
-  "cmdliner" {!= "2.1.1+macocaml"}
-  "cppo" {!= "1.8.0+macocaml"}
-  "ppxlib" {!= "0.38.0+macocaml"}
-  "letrec" {!= "0.3.1+macocaml"}
-  "charmatch" {!= "0.3.0+macocaml"}
-  "uutf" {!= "1.0.4+macocaml"}
-  "logs" {!= "0.10.0+macocaml"}
-  "re" {!= "1.14.0+macocaml"}
-  "ctypes" {!= "0.24.0+macocaml"}
-  "ctypes-foreign" {!= "0.24.0+macocaml"}
-  "syb" {!= "dev+macocaml"}
-  "frex" {!= "0.2.0+macocaml"}
+  "dune" {!= "3.24.1+macocaml-2026-09-22"}
+  "ppxlib" {!= "0.38.0+macocaml-2026-09-22"}
+  "letrec" {!= "0.3.1+macocaml-2026-09-22"}
+  "charmatch" {!= "0.3.0+macocaml-2026-09-22"}
+  "re" {!= "1.14.0+macocaml-2026-09-22"}
+  "ctypes" {!= "0.24.0+macocaml-2026-09-22"}
+  "ctypes-foreign" {!= "0.24.0+macocaml-2026-09-22"}
+  "syb" {!= "dev+macocaml-2026-09-22"}
+  "frex" {!= "0.2.0+macocaml-2026-09-22"}
   "core_kernel" {!= "v0.17.0+macocaml"}
   "core_unix" {!= "v0.17.1+macocaml"}
-  "bitstring" {!= "5.0.2+macocaml"}
-  "ppx_bitstring" {!= "5.0.2+macocaml"}
-  "fast_gen" {!= "0.1.0+macocaml"}
-  "reex" {!= "0.2.1+macocaml"}
-  "reex_match" {!= "0.2.1+macocaml"}
-  "flap" {!= "0.1.0+macocaml"}
-  "ppx_sexp_conv" {!= "v0.17.1+macocaml"}
+  "bitstring" {!= "5.0.2+macocaml-2026-09-22"}
+  "ppx_bitstring" {!= "5.0.2+macocaml-2026-09-22"}
+  "fast_gen" {!= "0.1.0+macocaml-2026-09-22"}
+  "reex" {!= "0.2.1+macocaml-2026-09-22"}
+  "reex_match" {!= "0.2.1+macocaml-2026-09-22"}
+  "flap" {!= "0.1.0+macocaml-2026-09-22"}
+  "ppx_sexp_conv" {!= "v0.17.1+macocaml-2026-09-22"}
 ]
 flags: avoid-version
